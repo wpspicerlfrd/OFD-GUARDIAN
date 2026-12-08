@@ -5,8 +5,7 @@ const ASSETS_TO_CACHE = [
   '/OFD-GUARDIAN/manifest.json',
   '/OFD-GUARDIAN/geofence.js',
   '/OFD-GUARDIAN/app.js',
-  '/OFD-GUARDIAN/icon-192.png',
-  '/OFD-GUARDIAN/icon-512.png'
+  '/OFD-GUARDIAN/OFD%20Logo.png'
 ];
 
 self.addEventListener('install', (event) => {
