@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ofd-guardian-v2';
+const CACHE_NAME = 'ofd-guardian-v1.3';
 const ASSETS_TO_CACHE = [
   '/OFD-GUARDIAN/',
   '/OFD-GUARDIAN/index.html',
