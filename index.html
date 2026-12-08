@@ -1,60 +1,589 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#b91c1c" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>OFD Guardian</title>
-  <link rel="manifest" href="manifest.json" />
-  <link rel="icon" type="image/png" href="OFD%20Logo.png" />
-  <link rel="apple-touch-icon" href="OFD%20Logo.png" />
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body, html { height: 100%; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #0f172a; color: #f8fafc; }
-    #app { display: flex; flex-direction: column; height: 100%; }
-    header { background: #1e293b; padding: 12px 16px; border-bottom: 2px solid #dc2626; display: flex; justify-content: space-between; align-items: center; }
-    .brand { display: flex; align-items: center; gap: 10px; }
-    .brand img { width: 28px; height: 28px; object-fit: contain; }
-    header h1 { font-size: 1.1rem; font-weight: 700; letter-spacing: 0.5px; }
-    .controls { padding: 10px 16px; background: #1e293b; display: flex; gap: 8px; }
-    #address-input { flex: 1; padding: 10px 12px; border-radius: 6px; border: 1px solid #475569; background: #0f172a; color: #fff; font-size: 1rem; }
-    #locate-btn { padding: 10px 14px; border-radius: 6px; border: none; background: #dc2626; color: #fff; font-weight: 600; cursor: pointer; }
-    #status-banner { padding: 10px 16px; text-align: center; font-weight: 700; font-size: 0.95rem; background: #334155; }
-    #status-banner.inside { background: #15803d; color: #ffffff; }
-    #status-banner.outside { background: #b91c1c; color: #ffffff; }
-    #map { flex: 1; width: 100%; }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OFD GUARDIAN - District Boundary Verifier</title>
+    <link rel="manifest" href="manifest.json">
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f6f8;
+            color: #333;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 20px;
+        }
+
+        /* Header & Navigation */
+        .header h1 {
+            font-size: 20px;
+            color: #8b0000;
+            margin: 0;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+        }
+
+        .header p {
+            font-size: 11px;
+            color: #666;
+            margin: 2px 0 15px 0;
+            text-transform: uppercase;
+        }
+
+        .nav-tabs {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            border-bottom: 2px solid #eef1f5;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            overflow-x: auto;
+        }
+
+        .nav-tab {
+            font-size: 13px;
+            color: #555;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 4px 8px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .nav-tab.active {
+            color: #8b0000;
+            border-bottom: 2px solid #8b0000;
+            background-color: #fdf2f2;
+        }
+
+        .nav-actions {
+            margin-left: auto;
+        }
+
+        .icon-btn {
+            background: #ffffff;
+            border: 1px solid #ccc;
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 13px;
+            color: #555;
+            transition: background 0.2s;
+        }
+
+        .icon-btn:hover {
+            background: #f0f0f0;
+        }
+
+        /* Section Title */
+        .section-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #111;
+            margin-bottom: 5px;
+        }
+
+        .section-desc {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        /* Search Box Layout */
+        .search-box {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 15px;
+            align-items: center;
+        }
+
+        .search-box input {
+            flex-grow: 1;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        button.btn-clear-inline {
+            background-color: #e2e8f0;
+            color: #475569;
+            border: 1px solid #cbd5e1;
+            padding: 12px 14px;
+            font-size: 14px;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            display: none;
+            white-space: nowrap;
+        }
+
+        button.btn-clear-inline:hover {
+            background-color: #cbd5e1;
+            color: #0f172a;
+        }
+
+        button.action-btn {
+            background-color: #8b0000;
+            color: white;
+            border: none;
+            padding: 12px 16px;
+            font-size: 14px;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.2s;
+            white-space: nowrap;
+        }
+
+        button.action-btn:hover {
+            background-color: #660000;
+        }
+
+        /* Status Result Banner */
+        #statusBanner {
+            display: none;
+            padding: 14px;
+            border-radius: 6px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .in-district {
+            background-color: #d1e7dd;
+            color: #0f5132;
+            border: 1px solid #badbcc;
+        }
+
+        .out-district {
+            background-color: #f8d7da;
+            color: #842029;
+            border: 1px solid #f5c2c7;
+        }
+
+        .btn-directions {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 8px 16px;
+            background-color: #8b0000;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            transition: background-color 0.2s;
+        }
+
+        .btn-directions:hover {
+            background-color: #660000;
+        }
+
+        /* Map Container */
+        #map {
+            width: 100%;
+            height: 420px;
+            border-radius: 6px;
+            border: 1px solid #e0e0e0;
+            margin-bottom: 20px;
+        }
+
+        /* Station Pin Styling */
+        .station-pin {
+            background-color: #8b0000;
+            color: #ffffff;
+            border: 2px solid #ffffff;
+            border-radius: 50%;
+            width: 26px;
+            height: 26px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: 800;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.35);
+            cursor: pointer;
+        }
+
+        /* History Table */
+        .history-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .history-title {
+            font-weight: 700;
+            font-size: 15px;
+        }
+
+        .history-clear-btn {
+            color: #dc3545;
+            font-size: 12px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            font-weight: 600;
+        }
+
+        .history-list {
+            background: #f8f9fa;
+            border-radius: 6px;
+            border: 1px solid #e9ecef;
+            padding: 8px 12px;
+        }
+
+        .history-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+            font-size: 13px;
+        }
+
+        .history-item:last-child {
+            border-bottom: none;
+        }
+
+        .badge {
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .badge-in {
+            background-color: #d1e7dd;
+            color: #0f5132;
+        }
+
+        .badge-out {
+            background-color: #f8d7da;
+            color: #842029;
+        }
+
+        /* Share Modal Styling */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background: #ffffff;
+            padding: 24px;
+            border-radius: 8px;
+            max-width: 420px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            position: relative;
+        }
+
+        .modal-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #8b0000;
+        }
+
+        .modal-body {
+            font-size: 13px;
+            color: #555;
+            margin-bottom: 16px;
+        }
+
+        .share-btn-group {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 12px;
+            margin-bottom: 12px;
+        }
+
+        .btn-modal {
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: #8b0000;
+            color: white;
+        }
+
+        .btn-secondary {
+            background-color: #e2e8f0;
+            color: #333;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 20px;
+            cursor: pointer;
+            color: #888;
+        }
+
+        #qrCodeContainer img {
+            margin: 6px auto;
+            border: 1px solid #ddd;
+            padding: 8px;
+            border-radius: 6px;
+        }
+    </style>
+
+    <!-- External coordinates file -->
+    <script src="geofence.js"></script>
 </head>
 <body>
-  <div id="app">
-    <header>
-      <div class="brand">
-        <img src="OFD%20Logo.png" alt="OFD Logo" />
-        <h1>OFD GUARDIAN</h1>
-      </div>
-      <span id="version-tag" style="font-size: 0.75rem; color: #94a3b8;">v1.0</span>
-    </header>
-    <div class="controls">
-      <input id="address-input" type="text" placeholder="Enter address or intersection..." />
-      <button id="locate-btn" title="Use Current GPS">GPS</button>
-    </div>
-    <div id="status-banner">Ready — Search an address or tap GPS</div>
-    <div id="map"></div>
-  </div>
 
-  <script src="geofence.js"></script>
-  <script src="app.js"></script>
-  <script async defer
-    src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBCnFOrSS9cHJjJOKQ8Nsp0unHZs_IsYu0&libraries=places,geometry&callback=initMap">
-  </script>
-  <script>
+<div class="container">
+    <!-- Header -->
+    <div class="header">
+        <h1>OFD GUARDIAN</h1>
+        <p>Okolona Fire Protection District Boundary Verifier</p>
+    </div>
+
+    <div class="nav-tabs">
+        <span class="nav-tab active">Address Verifier</span>
+        <div class="nav-actions">
+            <button class="icon-btn" onclick="openShareModal()">🔗 Share App</button>
+        </div>
+    </div>
+
+    <!-- Search Section -->
+    <div class="section-title">District Boundary Verification</div>
+    <div class="section-desc">Enter an address to verify if it falls within the OFD service area.</div>
+
+    <div class="search-box">
+        <input id="autocomplete" type="search" placeholder="Enter address to check...">
+        <button id="clearAddressBtn" class="btn-clear-inline" onclick="clearAddressInput()" title="Clear Address">✖ Clear</button>
+        <button class="action-btn" onclick="verifyAddress()">Verify Address</button>
+    </div>
+
+    <!-- Status Result -->
+    <div id="statusBanner">
+        <div id="statusText"></div>
+        <a id="directionsBtn" class="btn-directions" target="_blank" style="display:none;">📍 Get Directions to Address</a>
+    </div>
+
+    <!-- Google Map -->
+    <div id="map"></div>
+
+    <!-- Search History -->
+    <div class="history-header">
+        <span class="history-title">Recent Boundary Searches</span>
+        <button class="history-clear-btn" onclick="clearHistory()">Clear History</button>
+    </div>
+    <div class="history-list" id="historyList">
+        <div style="font-size: 12px; color: #888; text-align: center; padding: 10px;">No recent searches</div>
+    </div>
+</div>
+
+<!-- Share App Modal -->
+<div id="shareModal" class="modal-overlay" onclick="if(event.target === this) closeShareModal()">
+    <div class="modal-content">
+        <span class="close-modal" onclick="closeShareModal()">×</span>
+        <div class="modal-title">Share OFD GUARDIAN</div>
+        <div class="modal-body">Scan the QR code or copy the web link to share this verification tool.</div>
+
+        <div id="qrCodeContainer"></div>
+
+        <div class="share-btn-group">
+            <button class="btn-modal btn-primary" onclick="copyAppUrl()">📋 Copy Link</button>
+            <button class="btn-modal btn-secondary" id="nativeShareBtn" onclick="triggerNativeShare()" style="display:none;">📤 Share</button>
+        </div>
+        <div id="copyAlert" style="font-size: 12px; color: #0f5132; display: none; font-weight: 600;">Link copied to clipboard!</div>
+    </div>
+</div>
+
+<script>
     if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch(console.error);
-      });
+        window.addEventListener('load', () => {
+            navigator.serviceWorker.register('./sw.js')
+                .then((registration) => {
+                    registration.update();
+                })
+                .catch((error) => {
+                    console.error('Service Worker registration failed:', error);
+                });
+        });
     }
-  </script>
-</body>
-</html>
+
+    let map;
+    let geofencePolygon;
+    let marker;
+    let autocomplete;
+
+    function initMap() {
+        if (typeof geofencePolygons === 'undefined' || !geofencePolygons.length) {
+            alert("Geofence coordinates not found. Please verify geofence.js is in the repository root.");
+            return;
+        }
+
+        // Initialize Map
+        map = new google.maps.Map(document.getElementById("map"), {
+            zoom: 12,
+            center: { lat: 38.132, lng: -85.685 },
+            mapId: "DEMO_MAP_ID"
+        });
+
+        // Draw Geofence Multi-Polygon (Main District + Preston/Gilmore Enclave)
+        geofencePolygon = new google.maps.Polygon({
+            paths: geofencePolygons,
+            strokeColor: "#8b0000",
+            strokeOpacity: 0.85,
+            strokeWeight: 2,
+            fillColor: "#b91c1c",
+            fillOpacity: 0.28,
+        });
+        geofencePolygon.setMap(map);
+
+        // Plot OFD Station Markers
+        if (typeof districtStations !== 'undefined' && Array.isArray(districtStations)) {
+            const infoWindow = new google.maps.InfoWindow();
+            districtStations.forEach(station => {
+                const pinEl = document.createElement("div");
+                pinEl.className = "station-pin";
+                pinEl.textContent = station.id;
+
+                const stationMarker = new google.maps.marker.AdvancedMarkerElement({
+                    position: { lat: station.lat, lng: station.lng },
+                    map: map,
+                    title: `${station.name} -${station.address}`,
+                    content: pinEl
+                });
+
+                stationMarker.addListener("click", () => {
+                    infoWindow.setContent(`<strong>${station.name}</strong><br>${station.address}`);
+                    infoWindow.open(map, stationMarker);
+                });
+            });
+        }
+
+        // Auto-fit bounds across all polygons
+        const bounds = new google.maps.LatLngBounds();
+        geofencePolygons.forEach(polygon => {
+            polygon.forEach(coord => bounds.extend(coord));
+        });
+        map.fitBounds(bounds);
+
+        // Setup Autocomplete
+        const input = document.getElementById("autocomplete");
+        autocomplete = new google.maps.places.Autocomplete(input);
+        autocomplete.bindTo("bounds", map);
+        autocomplete.addListener("place_changed", verifyAddress);
+
+        // Monitor typing/pasting
+        input.addEventListener("input", toggleClearButton);
+        input.addEventListener("keyup", toggleClearButton);
+    }
+
+    function toggleClearButton() {
+        const input = document.getElementById("autocomplete");
+        const clearBtn = document.getElementById("clearAddressBtn");
+        if (input.value && input.value.trim().length > 0) {
+            clearBtn.style.display = "inline-block";
+        } else {
+            clearBtn.style.display = "none";
+        }
+    }
+
+    function clearAddressInput() {
+        const input = document.getElementById("autocomplete");
+        const clearBtn = document.getElementById("clearAddressBtn");
+        const banner = document.getElementById("statusBanner");
+
+        input.value = "";
+        clearBtn.style.display = "none";
+        banner.style.display = "none";
+
+        if (marker) {
+            marker.map = null;
+        }
+
+        const bounds = new google.maps.LatLngBounds();
+        geofencePolygons.forEach(polygon => {
+            polygon.forEach(coord => bounds.extend(coord));
+        });
+        map.fitBounds(bounds);
+
+        input.focus();
+    }
+
+    function verifyAddress() {
+        const place = autocomplete.getPlace();
+
+        if (!place || !place.geometry || !place.geometry.location) {
+            alert("Please select a valid address from the dropdown list.");
+            return;
+        }
+
+        const location = place.geometry.location;
+
+        document.getElementById("clearAddressBtn").style.display = "inline-block";
+
+        // Center map on search location
+        map.setCenter(location);
+        map.setZoom(15);
+
+        // Update Marker
+        if (marker) marker.map = null;
+        marker = new google.maps.marker.AdvancedMarkerElement({
+            position: location,
+            map: map,
+            title: place.formatted_address
+        });
+
+        // Check if point is inside Multi-Polygon geofence
+        const isInside = google.maps.geometry.poly.containsLocation(location, geofencePolygon);
+
+        // Show Status Banner & Navigation Button
+        const banner = document.getElementById("statusBanner");
+        const statusText = document.getElementById("statusText");
+        const directionsBtn = document.getElementById("directionsBtn");
+
+        banner.style.display = "block";
+        if (isInside) {
+            banner.className = "in-district";
+            statusText.innerHTML = "✅ IN DISTRICT: Address is WITHIN the OFD service area.";
+        } else {
+            banner.className = "out-district";
+            statusText.innerHTML = "❌ OUT OF DISTRICT: Address is OUTSIDE the OFD service area.";
+        }
+
+        // Build Navigation URL
+        const encodedAddress = encodeURIComponent(place.formatted_address);
+        directionsBtn.href = `
