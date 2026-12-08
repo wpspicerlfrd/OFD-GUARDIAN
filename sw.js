@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ofd-guardian-v1';
+const CACHE_NAME = 'ofd-guardian-v2';
 const ASSETS_TO_CACHE = [
   '/OFD-GUARDIAN/',
   '/OFD-GUARDIAN/index.html',
@@ -30,15 +30,17 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
+  if (!event.request.url.startsWith('http')) return;
 
-  // Network-first for HTML/JS so boundary updates propagate immediately when online
   event.respondWith(
     fetch(event.request)
       .then((networkResponse) => {
-        const responseClone = networkResponse.clone();
-        caches.open(CACHE_NAME).then((cache) => {
-          cache.put(event.request, responseClone);
-        });
+        if (networkResponse && networkResponse.status === 200 && networkResponse.type === 'basic') {
+          const responseClone = networkResponse.clone();
+          caches.open(CACHE_NAME).then((cache) => {
+            cache.put(event.request, responseClone);
+          });
+        }
         return networkResponse;
       })
       .catch(() => caches.match(event.request))
