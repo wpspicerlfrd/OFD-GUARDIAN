@@ -1,0 +1,26 @@
+{
+  "id": "/OFD-GUARDIAN/",
+  "name": "OFD Guardian - District Geofence",
+  "short_name": "OFD Guardian",
+  "description": "Okolona Fire Protection District boundary verification and response map.",
+  "start_url": "/OFD-GUARDIAN/index.html",
+  "scope": "/OFD-GUARDIAN/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0f172a",
+  "theme_color": "#b91c1c",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
