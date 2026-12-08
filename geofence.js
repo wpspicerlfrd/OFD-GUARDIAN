@@ -13,8 +13,8 @@ const districtStations = [
   { id: "78", name: "OFD Station 78", address: "1714 Rangeland Rd", lat: 38.1518, lng: -85.6669 }
 ];
 
-// Rough-draft Okolona FPD boundary traced from district map (70 vertices)
-const geofenceCoords = [
+// Ring 1: Main Okolona FPD boundary (70 vertices)
+const mainDistrictCoords = [
   { lat: 38.177665, lng: -85.639254 }, // NE corner on Fegenbush Ln
   { lat: 38.160676, lng: -85.640654 }, // Fegenbush Ln & Fern Valley Rd
   { lat: 38.158837, lng: -85.642699 },
@@ -84,4 +84,38 @@ const geofenceCoords = [
   { lat: 38.185169, lng: -85.667169 }, // Northern apex
   { lat: 38.178305, lng: -85.660037 }, // Crossing Shepherdsville Rd
   { lat: 38.177665, lng: -85.639254 }  // Close ring at NE corner
+];
+
+// Ring 2: Preston Hwy & Gilmore Ln Enclave (24 parcel-level vertices)
+const enclaveCoords = [
+  { lat: 38.178877, lng: -85.717170 }, // West corner on Preston Hwy
+  { lat: 38.179087, lng: -85.716698 },
+  { lat: 38.179087, lng: -85.716535 },
+  { lat: 38.180675, lng: -85.713714 },
+  { lat: 38.183810, lng: -85.708601 }, // North corner
+  { lat: 38.182891, lng: -85.707793 },
+  { lat: 38.181603, lng: -85.706552 }, // Redstart Rd
+  { lat: 38.181117, lng: -85.706101 }, // East corner
+  { lat: 38.180129, lng: -85.707615 },
+  { lat: 38.179815, lng: -85.707544 },
+  { lat: 38.178925, lng: -85.706686 }, // Warbler Way
+  { lat: 38.178541, lng: -85.706331 }, // East corner on Gilmore Ln
+  { lat: 38.178386, lng: -85.706624 },
+  { lat: 38.177902, lng: -85.707583 },
+  { lat: 38.177515, lng: -85.708340 },
+  { lat: 38.177090, lng: -85.709043 },
+  { lat: 38.176620, lng: -85.709777 },
+  { lat: 38.175877, lng: -85.710891 },
+  { lat: 38.175508, lng: -85.711456 },
+  { lat: 38.175037, lng: -85.712191 },
+  { lat: 38.174656, lng: -85.712699 }, // South corner (Preston Hwy & Gilmore Ln)
+  { lat: 38.175232, lng: -85.713291 },
+  { lat: 38.176001, lng: -85.714112 },
+  { lat: 38.178877, lng: -85.717170 }  // Close enclave ring
+];
+
+// Multi-ring array passed directly to google.maps.Polygon paths
+const geofenceCoords = [
+  mainDistrictCoords,
+  enclaveCoords
 ];
