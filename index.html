@@ -8,12 +8,15 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>OFD Guardian</title>
   <link rel="manifest" href="manifest.json" />
-  <link rel="apple-touch-icon" href="icon-192.png" />
+  <link rel="icon" type="image/png" href="OFD%20Logo.png" />
+  <link rel="apple-touch-icon" href="OFD%20Logo.png" />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body, html { height: 100%; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #0f172a; color: #f8fafc; }
     #app { display: flex; flex-direction: column; height: 100%; }
     header { background: #1e293b; padding: 12px 16px; border-bottom: 2px solid #dc2626; display: flex; justify-content: space-between; align-items: center; }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand img { width: 28px; height: 28px; object-fit: contain; }
     header h1 { font-size: 1.1rem; font-weight: 700; letter-spacing: 0.5px; }
     .controls { padding: 10px 16px; background: #1e293b; display: flex; gap: 8px; }
     #address-input { flex: 1; padding: 10px 12px; border-radius: 6px; border: 1px solid #475569; background: #0f172a; color: #fff; font-size: 1rem; }
@@ -27,7 +30,10 @@
 <body>
   <div id="app">
     <header>
-      <h1>OFD GUARDIAN</h1>
+      <div class="brand">
+        <img src="OFD%20Logo.png" alt="OFD Logo" />
+        <h1>OFD GUARDIAN</h1>
+      </div>
       <span id="version-tag" style="font-size: 0.75rem; color: #94a3b8;">v1.0</span>
     </header>
     <div class="controls">
