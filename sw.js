@@ -4,7 +4,6 @@ const ASSETS_TO_CACHE = [
   '/OFD-GUARDIAN/index.html',
   '/OFD-GUARDIAN/manifest.json',
   '/OFD-GUARDIAN/geofence.js',
-  '/OFD-GUARDIAN/app.js',
   '/OFD-GUARDIAN/OFD%20Logo.png'
 ];
 
